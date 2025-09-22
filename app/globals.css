@@ -1,0 +1,399 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Enhanced black and white gradient theme with glass effects */
+  --background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #e2e8f0 100%);
+  --foreground: #0f172a;
+  --card: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.8) 100%);
+  --card-foreground: #1e293b;
+  --popover: rgba(255, 255, 255, 0.95);
+  --popover-foreground: #1e293b;
+  --primary: linear-gradient(135deg, #000000 0%, #1e293b 50%, #334155 100%);
+  --primary-foreground: #ffffff;
+  --secondary: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+  --secondary-foreground: #ffffff;
+  --muted: linear-gradient(135deg, rgba(241, 245, 249, 0.8) 0%, rgba(226, 232, 240, 0.6) 100%);
+  --muted-foreground: #64748b;
+  --accent: linear-gradient(135deg, #334155 0%, #475569 100%);
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(226, 232, 240, 0.5);
+  --input: rgba(249, 250, 251, 0.8);
+  --ring: #000000;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #374151;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #000000;
+  --font-inter: "Inter", sans-serif;
+}
+
+.dark {
+  /* Enhanced dark mode with sophisticated gradients and glass effects */
+  --background: linear-gradient(135deg, #000000 0%, #0f172a 50%, #1e293b 100%);
+  --foreground: #f8fafc;
+  --card: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(51, 65, 85, 0.8) 100%);
+  --card-foreground: #f1f5f9;
+  --popover: rgba(30, 41, 59, 0.95);
+  --popover-foreground: #f1f5f9;
+  --primary: linear-gradient(135deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%);
+  --primary-foreground: #0f172a;
+  --secondary: linear-gradient(135deg, #475569 0%, #64748b 100%);
+  --secondary-foreground: #f8fafc;
+  --muted: linear-gradient(135deg, rgba(51, 65, 85, 0.8) 0%, rgba(71, 85, 105, 0.6) 100%);
+  --muted-foreground: #94a3b8;
+  --accent: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(71, 85, 105, 0.5);
+  --input: rgba(51, 65, 85, 0.8);
+  --ring: #ffffff;
+  --glass-bg: rgba(0, 0, 0, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(255, 255, 255, 0.05);
+  --radius: 0.75rem;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #374151;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #374151;
+  --sidebar-ring: #ffffff;
+  --font-inter: "Inter", sans-serif;
+}
+
+@theme inline {
+  /* Updated font variables to use Inter instead of Geist */
+  --font-sans: var(--font-inter);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    /* Enhanced background with subtle patterns and textures */
+    background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(0, 0, 0, 0.05) 0%, transparent 50%),
+      linear-gradient(135deg, #ffffff 0%, #f8fafc 25%, #e2e8f0 50%, #f1f5f9 75%, #ffffff 100%);
+    background-size: 800px 800px, 600px 600px, 400px 400px, 100% 100%;
+    background-attachment: fixed;
+    @apply text-foreground;
+  }
+
+  /* Added subtle animated background pattern */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 25% 25%, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+      radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px, 80px 80px;
+    animation: backgroundFloat 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Added custom animations for modern aesthetic */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Added scroll animation classes */
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Added background animation and counter animation keyframes */
+@keyframes backgroundFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translate(10px, -10px) rotate(1deg);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translate(-5px, 5px) rotate(-1deg);
+    opacity: 0.4;
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Added counter animation utility class */
+.counter-animate {
+  animation: countUp 0.8s ease-out forwards;
+}
+
+/* Added glass morphism utility classes */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+}
+
+.glass-button {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px var(--glass-shadow);
+}
+
+/* Added gradient utility classes */
+.bg-gradient-primary {
+  background: var(--primary);
+}
+
+.bg-gradient-card {
+  background: var(--card);
+}
+
+.bg-gradient-muted {
+  background: var(--muted);
+}
+
+/* Scroll Animation Base Classes */
+.scroll-animate {
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-animate.animate {
+  opacity: 1;
+}
+
+/* Slide Animation Variants */
+.scroll-animate.slide-up {
+  transform: translateY(60px);
+}
+
+.scroll-animate.slide-up.animate {
+  transform: translateY(0);
+}
+
+.scroll-animate.slide-down {
+  transform: translateY(-60px);
+}
+
+.scroll-animate.slide-down.animate {
+  transform: translateY(0);
+}
+
+.scroll-animate.slide-left {
+  transform: translateX(-60px);
+}
+
+.scroll-animate.slide-left.animate {
+  transform: translateX(0);
+}
+
+.scroll-animate.slide-right {
+  transform: translateX(60px);
+}
+
+.scroll-animate.slide-right.animate {
+  transform: translateX(0);
+}
+
+.scroll-animate.slide-left-far {
+  transform: translateX(-100px);
+}
+
+.scroll-animate.slide-left-far.animate {
+  transform: translateX(0);
+}
+
+.scroll-animate.slide-right-far {
+  transform: translateX(100px);
+}
+
+.scroll-animate.slide-right-far.animate {
+  transform: translateX(0);
+}
+
+/* Scale Animation */
+.scroll-animate.scale {
+  transform: scale(0.8);
+}
+
+.scroll-animate.scale.animate {
+  transform: scale(1);
+}
+
+/* Fade Animation */
+.scroll-animate.fade {
+  opacity: 0;
+}
+
+.scroll-animate.fade.animate {
+  opacity: 1;
+}
+
+/* Rotate Animation */
+.scroll-animate.rotate {
+  transform: rotate(-10deg);
+}
+
+.scroll-animate.rotate.animate {
+  transform: rotate(0deg);
+}
+
+/* Stagger Animation Support */
+.scroll-animate[style*="transition-delay"] {
+  transition-delay: var(--delay, 0s);
+}
