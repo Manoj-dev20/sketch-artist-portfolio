@@ -15,21 +15,21 @@ interface Testimonial {
 const testimonials: Testimonial[] = [
   {
     id: 1,
-    name: "Sarah Johnson",
-    initials: "SJ",
+    name: "Kashamma",
+    initials: "KA",
     review: "Absolutely stunning work! The portrait captured my daughter's personality perfectly.",
     rating: 5,
   },
   {
     id: 2,
-    name: "Michael Chen",
-    initials: "MC",
+    name: "Sumalatha",
+    initials: "SA",
     review: "Professional service and incredible attention to detail. Highly recommended!",
-    rating: 5,
+    rating: 4,
   },
   {
     id: 3,
-    name: "Emily Rodriguez",
+    name: "Vinu",
     initials: "ER",
     review: "The wedding portrait exceeded our expectations. A beautiful keepsake forever.",
     rating: 5,
